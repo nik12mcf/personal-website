@@ -3,47 +3,37 @@ import Reveal from "./Reveal";
 
 export default function Projects() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {projects.map((p, i) => {
         const interactive = Boolean(p.href) && !p.comingSoon;
 
         const card = (
-          <div
-            className={`flex h-full flex-col rounded-xl border border-border bg-bg-soft/40 p-5 transition-all duration-300 ${
-              interactive
-                ? "group-hover:-translate-y-0.5 group-hover:border-accent-dim/50 group-hover:bg-bg-soft"
-                : ""
-            }`}
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-base font-medium text-text">
+          <div className="mc-slot flex h-full flex-col px-4 py-4 transition-[filter] hover:brightness-105">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 font-body text-xl text-ink">
                 {p.emoji && <span aria-hidden>{p.emoji}</span>}
-                <span
-                  className={interactive ? "group-hover:text-accent" : ""}
-                >
+                <span className={interactive ? "text-emerald" : "text-ink"}>
                   {p.name}
                 </span>
               </h3>
               {p.comingSoon ? (
-                <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-faint">
+                <span className="mc-sign px-1.5 py-0.5 font-pixel text-[8px] uppercase">
                   Soon
                 </span>
               ) : (
-                <span className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
-                  ↗
-                </span>
+                <span className="text-ink-soft">↗</span>
               )}
             </div>
 
-            <p className="flex-1 text-sm leading-relaxed text-muted">
+            <p className="flex-1 font-body text-lg leading-snug text-ink-soft">
               {p.description}
             </p>
 
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {p.stack.map((t) => (
                 <li
                   key={t}
-                  className="rounded-md border border-border/70 px-2 py-0.5 font-mono text-[11px] text-faint"
+                  className="border-2 border-ink/30 bg-white/40 px-1.5 py-0.5 font-body text-sm text-ink-soft"
                 >
                   {t}
                 </li>
@@ -59,12 +49,12 @@ export default function Projects() {
                 href={p.href}
                 target={p.href!.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group block h-full"
+                className="block h-full"
               >
                 {card}
               </a>
             ) : (
-              <div className="group h-full">{card}</div>
+              <div className="h-full">{card}</div>
             )}
           </Reveal>
         );

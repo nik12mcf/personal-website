@@ -3,35 +3,36 @@ import Geo from "./Geo";
 
 export default function Hero() {
   return (
-    <section className="relative pt-40 pb-24 sm:pt-48 sm:pb-32">
-      <div className="mx-auto max-w-4xl px-6">
-        <p className="mb-6 flex items-center gap-2 font-mono text-sm text-muted">
-          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-accent" />
+    <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <div className="mx-auto max-w-4xl px-6 text-center">
+        <p className="mb-6 flex items-center justify-center gap-2 font-body text-xl text-white mc-shadow">
+          <span className="inline-block h-3 w-3 animate-pulse bg-emerald" />
           {profile.location} — <Geo />
         </p>
 
-        <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-          I&apos;m {profile.name}
-          <span className="text-accent">.</span>
-        </h1>
+        <div className="relative inline-block">
+          <h1 className="font-pixel text-3xl leading-[1.5] text-white mc-shadow sm:text-5xl">
+            I&apos;m {profile.name}
+          </h1>
+          <span className="mc-splash absolute -right-6 -top-4 font-body text-xl sm:-right-16 sm:text-2xl">
+            now in blocks!
+          </span>
+        </div>
 
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        <p className="mx-auto mt-8 max-w-xl font-body text-2xl text-white mc-shadow">
           {profile.tagline}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {profile.socials.map((s) => (
             <a
               key={s.label}
               href={s.href}
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 text-sm text-text transition-colors hover:text-accent"
+              className="mc-btn font-body text-lg"
             >
-              {s.label}
-              <span className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent">
-                ↗
-              </span>
+              {s.label} ↗
             </a>
           ))}
         </div>

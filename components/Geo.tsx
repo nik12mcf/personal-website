@@ -2,12 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Playful "locating you" flourish, echoing wentao.gg. Purely cosmetic — it
- * pings a public geo-IP endpoint and falls back gracefully if blocked.
- */
+// Minecraft-flavored geo flourish: "locating spawn…" then your biome.
 export default function Geo() {
-  const [label, setLabel] = useState("locating you…");
+  const [label, setLabel] = useState("locating spawn…");
 
   useEffect(() => {
     let active = true;
@@ -19,9 +16,9 @@ export default function Geo() {
         if (!active) return;
         const city = d.city as string | undefined;
         const region = d.region_code || d.country_code;
-        setLabel(city ? `${city}, ${region}` : "hidden 🕵️");
+        setLabel(city ? `spawn: ${city}, ${region}` : "spawn: hidden 🕵️");
       })
-      .catch(() => active && setLabel("hidden 🕵️"));
+      .catch(() => active && setLabel("spawn: the Overworld 🌍"));
 
     return () => {
       active = false;
@@ -30,7 +27,7 @@ export default function Geo() {
   }, []);
 
   return (
-    <span className="font-mono text-accent-dim" suppressHydrationWarning>
+    <span className="text-emerald" suppressHydrationWarning>
       {label}
     </span>
   );

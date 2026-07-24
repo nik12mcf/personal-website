@@ -1,43 +1,52 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import { profile } from "@/lib/data";
+import Sky from "@/components/mc/Sky";
+import Trees from "@/components/mc/Trees";
+import Overworld from "@/components/mc/Overworld";
 import "./globals.css";
 
-const inter = Inter({
+const press = Press_Start_2P({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  variable: "--font-press",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const vt = VT323({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: "400",
+  variable: "--font-vt",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Personal Site`,
-  description: profile.tagline,
-  openGraph: {
-    title: `${profile.name} — Personal Site`,
-    description: profile.tagline,
-    type: "website",
-  },
+  title: `${profile.name} — Overworld`,
+  description: `${profile.tagline} (now in blocks)`,
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${press.variable} ${vt.variable}`}>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#05201a]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:mc-btn"
         >
           Skip to content
         </a>
-        {children}
+
+        {/* Background layers (all pointer-events: none) */}
+        <Sky />
+        <Trees />
+
+        {/* Content */}
+        <div className="relative z-20">{children}</div>
+
+        {/* Grass floor + controllable Steve (foreground overlay) */}
+        <Overworld />
       </body>
     </html>
   );

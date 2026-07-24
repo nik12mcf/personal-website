@@ -9,17 +9,17 @@ type SectionProps = {
 
 export default function Section({ id, num, title, children }: SectionProps) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-border py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-6">
+    <section id={id} className="scroll-mt-28 py-6">
+      <div className="mx-auto max-w-4xl px-4">
         <Reveal>
-          <div className="mb-10 flex items-baseline gap-3">
-            <span className="font-mono text-sm text-accent-dim">{num}</span>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {title}
-            </h2>
+          <div className="mc-panel px-5 py-5 sm:px-7 sm:py-6">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="mc-sign px-2 py-1 font-pixel text-xs">{num}</span>
+              <h2 className="font-pixel text-lg text-ink sm:text-xl">{title}</h2>
+            </div>
+            {children}
           </div>
         </Reveal>
-        {children}
       </div>
     </section>
   );

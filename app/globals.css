@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #08090c;
-  --color-bg-soft: #0e1015;
-  --color-border: #1c1f27;
-  --color-text: #e9ecf1;
-  --color-muted: #8b93a1;
-  --color-faint: #5b6270;
-  --color-accent: #7cf5c0;
-  --color-accent-dim: #3ba57f;
+  --color-sky: #79a6ff;
+  --color-sky-low: #a9c8ff;
+  --color-grass: #6aab3d;
+  --color-grass-dark: #4e7f28;
+  --color-dirt: #7c5a3c;
+  --color-dirt-dark: #5f4429;
+  --color-gui: #c6c6c6;
+  --color-gui-dark: #8b8b8b;
+  --color-ink: #2b2b2b;
+  --color-ink-soft: #4a4a4a;
+  --color-emerald: #17a34a;
+  --color-gold: #ffd21e;
+  --color-diamond: #34d3d3;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: var(--font-press), "Courier New", monospace;
+  --font-body: var(--font-vt), ui-monospace, monospace;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -24,51 +29,160 @@ html {
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Subtle top-to-bottom grain/glow that anchors the dark theme */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
+  min-height: 100dvh;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  /* Daytime Overworld sky */
   background:
-    radial-gradient(
-      60rem 40rem at 15% -10%,
-      rgba(124, 245, 192, 0.06),
-      transparent 60%
-    ),
-    radial-gradient(
-      50rem 40rem at 100% 0%,
-      rgba(124, 245, 192, 0.03),
-      transparent 55%
-    );
+    linear-gradient(180deg, #6f9dff 0%, #86aeff 45%, #a9c8ff 100%) fixed;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+  padding-bottom: 96px; /* clear the grass floor / Steve */
 }
 
-::selection {
-  background: var(--color-accent);
-  color: #05201a;
+/* Crisp pixels everywhere */
+img,
+svg {
+  image-rendering: pixelated;
 }
 
-/* Scroll-reveal animation (see components/Reveal.tsx) */
+/* --- Minecraft GUI primitives ------------------------------------------- */
+
+/* Stone inventory panel: light bevel top-left, dark bevel bottom-right */
+.mc-panel {
+  background-color: var(--color-gui);
+  box-shadow:
+    inset -4px -4px 0 0 #555555,
+    inset 4px 4px 0 0 #fefefe,
+    0 6px 0 0 rgba(0, 0, 0, 0.25);
+  border: 4px solid #373737;
+}
+
+/* Sunken slot */
+.mc-slot {
+  background-color: #8b8b8b;
+  box-shadow:
+    inset 3px 3px 0 0 #373737,
+    inset -3px -3px 0 0 #ffffff;
+}
+
+/* Wooden sign */
+.mc-sign {
+  background-color: #9c6b3f;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0 6px,
+    rgba(255, 255, 255, 0.05) 6px 12px
+  );
+  box-shadow:
+    inset -3px -3px 0 0 #5f3f22,
+    inset 3px 3px 0 0 #c08a54;
+  border: 3px solid #5f3f22;
+  color: #f4e4c1;
+}
+
+/* Grey pressable button, greens up on hover like a selected Minecraft button */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #9a9a9a;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset -4px -4px 0 0 #4f4f4f,
+    inset 4px 4px 0 0 #d8d8d8;
+  border: 3px solid #1f1f1f;
+  padding: 0.65rem 1.1rem;
+  transition:
+    background-color 0.08s,
+    transform 0.08s;
+}
+.mc-btn:hover {
+  background-color: #7fa860;
+  box-shadow:
+    inset -4px -4px 0 0 #3f5a2a,
+    inset 4px 4px 0 0 #bfe38f;
+}
+.mc-btn:active {
+  transform: translateY(2px);
+}
+
+/* Emerald "primary" button */
+.mc-btn-emerald {
+  background-color: #2ec76b;
+  color: #06331a;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset -4px -4px 0 0 #157a3a,
+    inset 4px 4px 0 0 #8ff0b6;
+}
+.mc-btn-emerald:hover {
+  background-color: #3ee07d;
+}
+
+/* Pixel text shadow used on headings over the sky */
+.mc-shadow {
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Minecraft title-screen splash text */
+.mc-splash {
+  color: var(--color-gold);
+  text-shadow: 2px 2px 0 #3a2a00;
+  animation: splash-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes splash-pulse {
+  from {
+    transform: rotate(-14deg) scale(1);
+  }
+  to {
+    transform: rotate(-14deg) scale(1.12);
+  }
+}
+
+/* Drifting clouds */
+@keyframes drift {
+  from {
+    transform: translateX(-20vw);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+/* Steve walking bob */
+@keyframes steve-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.steve-walking {
+  animation: steve-bob 0.28s steps(2, end) infinite;
+}
+
+/* Scroll reveal */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+    opacity 0.5s steps(6, end),
+    transform 0.5s steps(6, end);
 }
-
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+::selection {
+  background: var(--color-emerald);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,5 +193,9 @@ body::before {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .mc-splash,
+  .steve-walking {
+    animation: none;
   }
 }
