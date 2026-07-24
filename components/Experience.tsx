@@ -1,0 +1,45 @@
+import { experience } from "@/lib/data";
+import Reveal from "./Reveal";
+
+export default function Experience() {
+  return (
+    <ul className="flex flex-col">
+      {experience.map((job, i) => {
+        const Row = (
+          <div className="group grid grid-cols-1 gap-1 border-t border-border/60 py-5 transition-colors first:border-t-0 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
+            <div>
+              <h3 className="text-base font-medium text-text">
+                <span className="transition-colors group-hover:text-accent">
+                  {job.title}
+                </span>
+                <span className="text-faint"> @ </span>
+                <span className="text-muted">{job.company}</span>
+              </h3>
+              <p className="mt-0.5 text-sm text-faint">{job.location}</p>
+            </div>
+            <p className="font-mono text-xs text-muted sm:text-right">
+              {job.dates}
+            </p>
+          </div>
+        );
+
+        return (
+          <Reveal as="li" key={`${job.company}-${i}`} delay={i * 60}>
+            {job.href ? (
+              <a
+                href={job.href}
+                target={job.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="block"
+              >
+                {Row}
+              </a>
+            ) : (
+              Row
+            )}
+          </Reveal>
+        );
+      })}
+    </ul>
+  );
+}
