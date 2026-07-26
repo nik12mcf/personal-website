@@ -1,21 +1,19 @@
 // ---------------------------------------------------------------------------
 // Site content. Edit everything here — the UI is fully data-driven.
-// Replace the placeholder values with your real details.
 // ---------------------------------------------------------------------------
 
 export const profile = {
-  name: "Nikolai",
+  name: "Nikolai McFall",
   initial: "N.",
-  location: "San Francisco",
+  location: "United States",
   tagline:
-    "Engineer and builder. I like turning messy problems into clean, fast software.",
+    "Data & software engineer building cloud-native data infrastructure, ETL/ELT pipelines, and applied ML — founder of Jefferson Street.",
   email: "nikolai.mcfall@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/nik12mcf" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { label: "Jefferson St", href: "https://www.jeffersonst.io/" },
     { label: "Email", href: "mailto:nikolai.mcfall@gmail.com" },
   ],
-  // Link to this site's own source, shown in the header.
   sourceUrl: "https://github.com/nik12mcf/personal-website",
 } as const;
 
@@ -23,37 +21,63 @@ export type ExperienceItem = {
   company: string;
   title: string;
   dates: string;
-  location: string;
+  location?: string;
+  summary?: string;
   href?: string;
 };
 
 export const experience: ExperienceItem[] = [
   {
-    company: "Company One",
-    title: "Senior Software Engineer",
-    dates: "Jan 2024 — Present",
-    location: "San Francisco, CA",
-    href: "#",
-  },
-  {
-    company: "Company Two",
+    company: "Balcony Technology Group",
     title: "Software Engineer",
-    dates: "Jun 2021 — Dec 2023",
-    location: "New York City, NY",
-    href: "#",
+    dates: "Feb 2025 — Present",
+    summary:
+      "Data infrastructure for real-estate tokenization and blockchain-based asset management. Built CI/CD across AWS & GCP (−80% PR cycle time), Airflow orchestration on Astronomer (−95% runtime), and a BigQuery + DBT transformation framework.",
   },
   {
-    company: "Company Three",
-    title: "Software Engineer",
-    dates: "Aug 2019 — May 2021",
-    location: "Remote",
-    href: "#",
+    company: "Cherre",
+    title: "Data Engineer",
+    dates: "Aug 2022 — Feb 2025",
+    summary:
+      "Kubernetes-native, config-driven connectors with DBT & Dockerized Python ETL. Delivered Looker dashboards powering $15B in real-estate AUM analytics and led observability across 180+ pipelines (Karate, Databand, DataDog).",
   },
   {
-    company: "Company Four",
-    title: "Engineering Intern",
-    dates: "May 2018 — Aug 2018",
-    location: "Remote",
+    company: "Mashey",
+    title: "Data Engineer",
+    dates: "Dec 2021 — Aug 2022",
+    summary:
+      "Orchestrated ETL integrating 100+ external sources into data lakes and warehouses using Python, Singer-Meltano, Poetry, and Docker. Applied scikit-learn/TensorFlow and conversational AI to property search and price prediction.",
+  },
+  {
+    company: "Quantitative Investment Society LLC",
+    title: "Founder & President",
+    dates: "May 2021 — Present",
+    location: "Ann Arbor, MI",
+    summary:
+      "Founded the first quantitative-finance society at the University of Michigan; grew it into an LLC managing $200K in investor capital. Led teams in backtesting, data processing, and algorithmic strategy implementation.",
+  },
+  {
+    company: "Jefferson Street Capital Advisors",
+    title: "Founder & Data Engineer",
+    dates: "Apr 2021 — Present",
+    href: "https://www.jeffersonst.io/",
+    summary:
+      "Deployed Airflow on GKE (Kubernetes + Helm) orchestrating 100+ pipeline workflows; cut GCP costs 60% across GKE, Compute Engine, Cloud SQL, and Cloud Run. Built a rotating-proxy web-scraping framework in Python.",
+  },
+  {
+    company: "BIRDS Lab — University of Michigan Biorobotics",
+    title: "Python Developer",
+    dates: "Jul 2019 — Feb 2020",
+    location: "Ann Arbor, MI",
+    summary:
+      "Migrated legacy robotics code from Python 2 to 3 with backward compatibility, and built QA systems and automated testing for ETL and dynamic data-stream handling in robotic control systems.",
+  },
+  {
+    company: "United States Navy",
+    title: "Petty Officer 3rd Class — Heavy Equipment Operator",
+    dates: "Jun 2018 — Apr 2021",
+    summary:
+      "Operated heavy equipment — bulldozers, pile-drivers, and graders — for roadway, pier, airport, and forward-operating-base construction.",
   },
 ];
 
@@ -61,21 +85,32 @@ export type EducationItem = {
   school: string;
   degree: string;
   dates: string;
-  location: string;
+  location?: string;
 };
 
 export const education: EducationItem[] = [
   {
-    school: "University Name",
-    degree: "M.S. in Computer Science",
-    dates: "May 2019",
-    location: "Somewhere, USA",
+    school: "Purdue University",
+    degree: "M.S. in Economics (In Progress)",
+    dates: "In progress",
+    location: "West Lafayette, IN",
   },
   {
-    school: "University Name",
+    school: "University of Michigan",
     degree: "B.S. in Computer Science",
-    dates: "May 2017",
-    location: "Somewhere, USA",
+    dates: "2016 — 2020",
+    location: "Ann Arbor, MI",
+  },
+  {
+    school: "University of Michigan",
+    degree: "B.S. in Economics",
+    dates: "2016 — 2020",
+    location: "Ann Arbor, MI",
+  },
+  {
+    school: "Google",
+    degree: "Google Cloud Certified — Associate Cloud Engineer",
+    dates: "2022",
   },
 ];
 
@@ -90,47 +125,43 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Project One",
-    emoji: "🛰️",
+    name: "Rotating-Proxy Web Scraper",
+    emoji: "🕸️",
     description:
-      "A short, punchy description of what this project does and why it is interesting.",
-    stack: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL"],
-    href: "#",
+      "A Python package enabling VPN-backed web scraping to bypass IP blocks — rotational proxies, multithreading, and pluggable web-drivers for resilient, versatile data collection.",
+    stack: ["Python", "Selenium", "Proxies", "Docker"],
   },
   {
-    name: "Project Two",
-    emoji: "⚡",
+    name: "Real-Estate Price ML & Conversational Search",
+    emoji: "🏠",
     description:
-      "Another project. Describe the problem it solves in one or two clean sentences.",
-    stack: ["Next.js", "TypeScript", "Framer Motion"],
-    href: "#",
+      "Predictive models estimating property prices from location, size, and amenities, plus a conversational-AI layer improving property search, inquiries, and recommendations.",
+    stack: ["Python", "scikit-learn", "TensorFlow"],
   },
   {
-    name: "Project Three",
+    name: "Quant Backtesting & Strategy Engine",
+    emoji: "📈",
+    description:
+      "Cloud-native data pipelines for equities, ETFs, and bonds feeding backtesting and algorithmic strategy implementation — the foundation of a society that grew into a $200K LLC.",
+    stack: ["Python", "Pandas", "GCP", "AWS"],
+  },
+  {
+    name: "Real-Estate Analytics at Scale",
     emoji: "📊",
     description:
-      "A tool or app you built. Keep the copy tight and let the tech stack speak.",
-    stack: ["Python", "FastAPI", "React", "Docker"],
-    href: "#",
-  },
-  {
-    name: "Project Four",
-    emoji: "🔬",
-    description:
-      "Something you are still building. Teasers are great for showing momentum.",
-    stack: ["PyTorch", "OpenCV", "FastAPI", "Next.js"],
-    comingSoon: true,
+      "Looker dashboards and DBT models powering $15B in real-estate AUM analytics, with data observability across 180+ pipelines.",
+    stack: ["DBT", "BigQuery", "Looker", "Kubernetes"],
   },
 ];
 
 export const sections = [
   { num: "01", id: "experience", title: "Experience" },
-  { num: "02", id: "education", title: "Education" },
+  { num: "02", id: "education", title: "Education & Certifications" },
   { num: "03", id: "projects", title: "Projects" },
   { num: "04", id: "connect", title: "Let's Connect" },
 ] as const;
 
 export const connect = {
   heading: "Let's build something.",
-  body: "I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.",
+  body: "I'm always open to discussing data infrastructure, applied ML, or a new opportunity — reach out anytime.",
 } as const;

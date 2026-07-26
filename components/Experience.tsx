@@ -15,7 +15,14 @@ export default function Experience() {
                 <span className="text-faint"> @ </span>
                 <span className="text-muted">{job.company}</span>
               </h3>
-              <p className="mt-0.5 text-sm text-faint">{job.location}</p>
+              {job.location && (
+                <p className="mt-0.5 text-sm text-faint">{job.location}</p>
+              )}
+              {job.summary && (
+                <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted">
+                  {job.summary}
+                </p>
+              )}
             </div>
             <p className="font-mono text-xs text-muted sm:text-right">
               {job.dates}

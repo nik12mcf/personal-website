@@ -13,7 +13,9 @@ export default function Education() {
             </div>
             <div className="sm:text-right">
               <p className="font-mono text-xs text-muted">{ed.dates}</p>
-              <p className="mt-0.5 text-sm text-faint">{ed.location}</p>
+              {ed.location && (
+                <p className="mt-0.5 text-sm text-faint">{ed.location}</p>
+              )}
             </div>
           </div>
         </Reveal>
