@@ -11,7 +11,7 @@ export default function Hero() {
         </p>
 
         <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-          I&apos;m {profile.name}
+          I&apos;m {profile.first}
           <span className="text-accent">.</span>
         </h1>
 

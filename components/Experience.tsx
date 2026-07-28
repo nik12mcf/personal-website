@@ -1,9 +1,10 @@
-import { experience } from "@/lib/data";
+import { experience, skills } from "@/lib/data";
 import Reveal from "./Reveal";
 
 export default function Experience() {
   return (
-    <ul className="flex flex-col">
+    <>
+      <ul className="flex flex-col">
       {experience.map((job, i) => {
         const Row = (
           <div className="group grid grid-cols-1 gap-1 border-t border-border/60 py-5 transition-colors first:border-t-0 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
@@ -47,6 +48,23 @@ export default function Experience() {
           </Reveal>
         );
       })}
-    </ul>
+      </ul>
+
+      <div className="mt-10 border-t border-border/60 pt-6">
+        <p className="mb-3 font-mono text-xs uppercase tracking-wider text-accent-dim">
+          Skills
+        </p>
+        <ul className="flex flex-wrap gap-2">
+          {skills.map((s) => (
+            <li
+              key={s}
+              className="rounded-md border border-border/70 bg-bg-soft/40 px-2.5 py-1 font-mono text-xs text-muted"
+            >
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

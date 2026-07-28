@@ -4,11 +4,13 @@
 
 export const profile = {
   name: "Nikolai McFall",
+  first: "Nikolai",
   initial: "N.",
   location: "United States",
   tagline:
-    "Data & software engineer building cloud-native data infrastructure, ETL/ELT pipelines, and applied ML — founder of Jefferson Street.",
+    "Data & software engineer building cloud-native data infrastructure, ETL/ELT pipelines, and analytics & business intelligence.",
   email: "nikolai.mcfall@gmail.com",
+  github: "https://github.com/nik12mcf",
   socials: [
     { label: "GitHub", href: "https://github.com/nik12mcf" },
     { label: "Jefferson St", href: "https://www.jeffersonst.io/" },
@@ -81,6 +83,24 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+export const skills = [
+  "Python",
+  "SQL",
+  "Airflow",
+  "DBT",
+  "BigQuery",
+  "Snowflake",
+  "Kubernetes",
+  "Docker",
+  "AWS",
+  "GCP",
+  "Airbyte",
+  "Looker",
+  "scikit-learn",
+  "TensorFlow",
+  "CI/CD",
+];
+
 export type EducationItem = {
   school: string;
   degree: string;
@@ -89,12 +109,6 @@ export type EducationItem = {
 };
 
 export const education: EducationItem[] = [
-  {
-    school: "Purdue University",
-    degree: "M.S. in Economics (In Progress)",
-    dates: "In progress",
-    location: "West Lafayette, IN",
-  },
   {
     school: "University of Michigan",
     degree: "B.S. in Computer Science",
@@ -130,6 +144,7 @@ export const projects: Project[] = [
     description:
       "A Python package enabling VPN-backed web scraping to bypass IP blocks — rotational proxies, multithreading, and pluggable web-drivers for resilient, versatile data collection.",
     stack: ["Python", "Selenium", "Proxies", "Docker"],
+    href: "https://github.com/nik12mcf",
   },
   {
     name: "Real-Estate Price ML & Conversational Search",
@@ -137,6 +152,7 @@ export const projects: Project[] = [
     description:
       "Predictive models estimating property prices from location, size, and amenities, plus a conversational-AI layer improving property search, inquiries, and recommendations.",
     stack: ["Python", "scikit-learn", "TensorFlow"],
+    href: "https://github.com/nik12mcf",
   },
   {
     name: "Quant Backtesting & Strategy Engine",
@@ -144,6 +160,7 @@ export const projects: Project[] = [
     description:
       "Cloud-native data pipelines for equities, ETFs, and bonds feeding backtesting and algorithmic strategy implementation — the foundation of a society that grew into a $200K LLC.",
     stack: ["Python", "Pandas", "GCP", "AWS"],
+    href: "https://github.com/nik12mcf",
   },
   {
     name: "Real-Estate Analytics at Scale",
@@ -151,6 +168,7 @@ export const projects: Project[] = [
     description:
       "Looker dashboards and DBT models powering $15B in real-estate AUM analytics, with data observability across 180+ pipelines.",
     stack: ["DBT", "BigQuery", "Looker", "Kubernetes"],
+    href: "https://github.com/nik12mcf",
   },
 ];
 
@@ -163,5 +181,5 @@ export const sections = [
 
 export const connect = {
   heading: "Let's build something.",
-  body: "I'm always open to discussing data infrastructure, applied ML, or a new opportunity — reach out anytime.",
+  body: "I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology. Feel free to reach out!",
 } as const;
